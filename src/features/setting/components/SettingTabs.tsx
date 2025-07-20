@@ -4,7 +4,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs"
-import { formatPathToTitle } from "@/utils/format"
+import { formatPathToTitle } from "@/utils/helpers/formatters"
 
 export function SettingTabs({
     tabs,

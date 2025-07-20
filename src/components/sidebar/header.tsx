@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from "react-router";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "../ui/breadcrumb";
 import { Separator } from "../ui/separator";
 import { SidebarTrigger } from "../ui/sidebar";
-import { formatPathToTitle } from "@/utils/format";
+import { formatPathToTitle } from "@/utils/helpers/formatters";
 import { Bell, Settings2 } from "lucide-react";
 import { Button } from "../ui/button";
 
