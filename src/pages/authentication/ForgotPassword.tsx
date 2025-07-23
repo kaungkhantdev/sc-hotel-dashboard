@@ -1,4 +1,4 @@
-import { ForgotPasswordForm } from "@/features/authentication";
+import { ForgotPasswordForm } from "@/features/auth";
 
 export default function Register() {
   return (
