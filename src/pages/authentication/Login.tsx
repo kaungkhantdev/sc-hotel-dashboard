@@ -1,4 +1,4 @@
-import { LoginForm } from "@/features/authentication"
+import { LoginForm } from "@/features/auth"
 // import { GalleryVerticalEnd } from "lucide-react"
 import CompanyPhoto from '@/assets/company.jpg';
 import { Logo } from "@/components/common/Logo";

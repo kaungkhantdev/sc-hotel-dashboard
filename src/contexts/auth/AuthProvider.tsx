@@ -1,0 +1,50 @@
+import { userApiService } from '@/features/user/services/userApiService';
+import { userActions } from '@/features/user/store';
+import type { User } from '@/features/user/type';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { AuthContext } from './AuthContext';
+
+
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [isInitialized, setIsInitialized] = useState(false);
+  const [user, setUserState] = useState<User | null>(null);
+  const dispatch = useDispatch();
+
+  const setAuthenticatedUser = (user: User) => {
+    setUserState(user);
+    dispatch(userActions.addUserProfile(user));
+  };
+
+  const initialize = useCallback(async () => {
+    try {
+      const result = await userApiService.getProfile();
+      if (result) {
+        dispatch(userActions.addUserProfile(result.data));
+        setUserState(result.data as unknown as User);
+      }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      throw new Error(error)
+    } finally {
+      setIsInitialized(true);
+    }
+  }, [dispatch]);
+
+  useEffect(() => {
+    initialize();
+  }, [initialize]);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        isAuthenticated: !!user,
+        isInitialized,
+        setAuthenticatedUser,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};

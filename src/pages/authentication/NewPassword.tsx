@@ -1,4 +1,4 @@
-import { NewPasswordForm } from "@/features/authentication";
+import { NewPasswordForm } from "@/features/auth";
 
 export default function Register() {
   return (
