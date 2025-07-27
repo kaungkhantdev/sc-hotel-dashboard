@@ -2,13 +2,22 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import useSignin from "../hooks/useSign";
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
+  // Use the custom hook for handling sign-in logic
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    onSubmit,
+  } = useSignin();
+
   return (
-    <form className={cn("flex flex-col gap-6", className)} {...props}>
+    <form className={cn("flex flex-col gap-6", className)} {...props} onSubmit={handleSubmit(onSubmit)}>
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-2xl font-bold">Login to your account</h1>
         <p className="text-muted-foreground text-sm text-balance">
@@ -18,7 +27,8 @@ export function LoginForm({
       <div className="grid gap-6">
         <div className="grid gap-3">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" placeholder="m@example.com" required />
+          <Input id="email" type="email" placeholder="m@example.com" required {...register("email", { required: true })} />
+          {errors.email && <p className="text-red-500 text-sm">{String(errors.email.message)}</p>}
         </div>
         <div className="grid gap-3">
           <div className="flex items-center">
@@ -30,7 +40,8 @@ export function LoginForm({
               Forgot your password?
             </a>
           </div>
-          <Input id="password" type="password" required />
+          <Input id="password" type="password" required {...register("password", { required: true })} />
+          {errors.password && <p className="text-red-500 text-sm">{String(errors.password.message)}</p>}
         </div>
         <Button type="submit" className="w-full">
           Login
