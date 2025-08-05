@@ -11,7 +11,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const dispatch = useDispatch();
   
   // Get user from Redux store instead of local state
-  const user = useSelector((state: RootState) => state.userStore.user); // Adjust selector based on your store structure
+  const user = useSelector((state: RootState) => state.user.user); // Adjust selector based on your store structure
 
   const setAuthenticatedUser = (user: User) => {
     dispatch(userActions.setUser(user));

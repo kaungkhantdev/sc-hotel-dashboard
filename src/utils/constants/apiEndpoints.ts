@@ -12,7 +12,7 @@ export const API_ENDPOINTS = {
   
   // User endpoints
   USERS: {
-    PROFILE: '/users/profile',
+    PROFILE: '/users/me',
     UPDATE_PROFILE: '/users/profile',
     UPLOAD_AVATAR: '/users/avatar',
     SETTINGS: '/users/settings',
