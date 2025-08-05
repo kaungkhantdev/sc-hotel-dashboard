@@ -13,10 +13,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Get user from Redux store instead of local state
   const user = useSelector((state: RootState) => state.user.user); // Adjust selector based on your store structure
 
-  const setAuthenticatedUser = (user: User) => {
+  const setAuthenticatedUser = useCallback((user: User) => {
     dispatch(userActions.setUser(user));
-    // No need for setUserState anymore
-  };
+  }, [dispatch]);
+
+  const logout = useCallback(() => {
+    dispatch(userActions.clearUser()); // Assuming you have a clearUser action
+    console.log('clear user');
+  }, [dispatch]);
 
   const initialize = useCallback(async () => {
     try {
@@ -44,6 +48,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isAuthenticated: !!user,
         isInitialized,
         setAuthenticatedUser,
+        logout,
       }}
     >
       {children}

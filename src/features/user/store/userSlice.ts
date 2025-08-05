@@ -15,9 +15,21 @@ const userSlice = createSlice({
     reducers: {
         setUser(state, action) { // More descriptive than 'addUser'
             state.user = action.payload;
+            // Persist to localStorage
+            try {
+                localStorage.setItem('user', JSON.stringify(action.payload));
+            } catch (error) {
+                console.error('Error saving user to storage:', error);
+            }
         },
         clearUser(state) {
             state.user = null;
+            // Clear from localStorage
+            try {
+                localStorage.removeItem('user');
+            } catch (error) {
+                console.error('Error clearing user from storage:', error);
+            }
         }
     }
 });
