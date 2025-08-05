@@ -3,9 +3,10 @@ import { Route, Routes as RouterRoutes, Navigate, useLocation } from 'react-rout
 import Loading from '@/components/common/Loading';
 import AuthLayout from '@/layouts/AuthLayout';
 import MainLayout from '@/layouts/MainLayout';
+import { AuthenticationRestrictRoute } from './authenticationRestrictRoutes';
+import { ProtectedRoute } from './protectedRoutes';
 
 // Lazy-loaded pages
-// const Home = lazy(() => import('../pages/Home'));
 const Dashboard = lazy(() => import('../pages/Dashboard'));
 const Register = lazy(() => import('../pages/authentication/Register'));
 const Login = lazy(() => import('../pages/authentication/Login'));
@@ -41,17 +42,16 @@ export const Routes: React.FC = () => {
     <LayoutWrapper>
       <Suspense fallback={<Loading />}>
         <RouterRoutes>
-          {/* <Route element={<AuthRestrictRoute />}>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-          </Route> */}
-
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/dashboard" element={<Dashboard />} />
+          <Route element={<AuthenticationRestrictRoute />}>
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/new-password" element={<NewPassword />} />
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/setting" element={<Setting />} />
             <Route path="/staff-management" element={<Staff />} />
             <Route path="/role" element={<Role />} />
@@ -60,12 +60,7 @@ export const Routes: React.FC = () => {
             <Route path="/staff-detail" element={<StaffDetail />} />
             <Route path="/editor" element={<Editor />} />
             <Route path="/examples" element={<Examples />} />
-          
-          {/* <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/booking/:id" element={<Booking />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-          </Route> */}
+          </Route>
           
           <Route path="*" element={<NotFound />} />
         </RouterRoutes>
