@@ -3,17 +3,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { BrowserRouter } from 'react-router'
-import ReduxProvider from './store/redux/reduxProvider.tsx'
-import { AuthProvider } from './contexts/index.ts'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ReduxProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </AuthProvider>
-    </ReduxProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 )

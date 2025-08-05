@@ -17,11 +17,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     dispatch(userActions.setUser(user));
   }, [dispatch]);
 
-  const logout = useCallback(() => {
-    dispatch(userActions.clearUser()); // Assuming you have a clearUser action
-    console.log('clear user');
-  }, [dispatch]);
-
   const initialize = useCallback(async () => {
     try {
       const result = await userApiService.getUser();
@@ -48,7 +43,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isAuthenticated: !!user,
         isInitialized,
         setAuthenticatedUser,
-        logout,
       }}
     >
       {children}

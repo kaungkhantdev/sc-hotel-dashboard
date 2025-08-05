@@ -27,9 +27,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { AuthContext } from "@/contexts"
-import { useContext } from "react"
-import { useNavigate } from "react-router"
+import useLogout from "@/features/auth/hooks/useLogout"
 
 export function NavUser({
   user,
@@ -41,8 +39,7 @@ export function NavUser({
   }
 }) {
   const { isMobile } = useSidebar()
-  const { logout } = useContext(AuthContext);
-  const navigate = useNavigate();
+  const { onSubmit } = useLogout();
 
   return (
     <SidebarMenu>
@@ -105,10 +102,7 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => {
-              logout();
-              navigate('/');
-            }}>
+            <DropdownMenuItem onClick={onSubmit}>
               <LogOut />
               Log out
             </DropdownMenuItem>

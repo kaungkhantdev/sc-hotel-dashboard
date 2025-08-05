@@ -6,5 +6,4 @@ export interface AuthContextType {
   isAuthenticated: boolean;
   isInitialized: boolean;
   setAuthenticatedUser: (user: User) => void;
-  logout: () => void;
 }
