@@ -10,15 +10,17 @@ const initialState: UserState = {
 };
 
 const userSlice = createSlice({
-    name: 'user',
+    name: 'user', // Keep this
     initialState,
     reducers: {
-        addUserProfile(state, action) {
+        setUser(state, action) { // More descriptive than 'addUser'
             state.user = action.payload;
         },
+        clearUser(state) {
+            state.user = null;
+        }
     }
 });
 
 export const userActions = userSlice.actions;
-
-export default userSlice.reducer;
+export const userReducer = userSlice.reducer;

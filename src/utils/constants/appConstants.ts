@@ -1,5 +1,5 @@
 export const APP_NAME = 'MyApp';
-export const APP_VERSION = process.env.REACT_APP_VERSION || '1.0.0';
+export const APP_VERSION = import.meta.env.VITE_REACT_APP_VERSION || '1.0.0';
 
 export const STORAGE_KEYS = {
   AUTH_TOKEN: 'authToken',

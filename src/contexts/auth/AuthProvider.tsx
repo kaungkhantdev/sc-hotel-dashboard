@@ -2,30 +2,32 @@ import { userApiService } from '@/features/user/services/userApiService';
 import { userActions } from '@/features/user/store';
 import type { User } from '@/features/user/type';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { AuthContext } from './AuthContext';
-
+import type { RootState } from '@/store';
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isInitialized, setIsInitialized] = useState(false);
-  const [user, setUserState] = useState<User | null>(null);
   const dispatch = useDispatch();
+  
+  // Get user from Redux store instead of local state
+  const user = useSelector((state: RootState) => state.userStore.user); // Adjust selector based on your store structure
 
   const setAuthenticatedUser = (user: User) => {
-    setUserState(user);
-    dispatch(userActions.addUserProfile(user));
+    dispatch(userActions.setUser(user));
+    // No need for setUserState anymore
   };
 
   const initialize = useCallback(async () => {
     try {
-      const result = await userApiService.getProfile();
+      const result = await userApiService.getUser();
       if (result) {
-        dispatch(userActions.addUserProfile(result.data));
-        setUserState(result.data as unknown as User);
+        dispatch(userActions.setUser(result.data));
       }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
-      throw new Error(error)
+      console.error('Failed to initialize user:', error);
+      throw new Error(error);
     } finally {
       setIsInitialized(true);
     }
