@@ -27,6 +27,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import useLogout from "@/features/auth/hooks/useLogout"
 
 export function NavUser({
   user,
@@ -38,6 +39,7 @@ export function NavUser({
   }
 }) {
   const { isMobile } = useSidebar()
+  const { onSubmit } = useLogout();
 
   return (
     <SidebarMenu>
@@ -100,7 +102,7 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={onSubmit}>
               <LogOut />
               Log out
             </DropdownMenuItem>

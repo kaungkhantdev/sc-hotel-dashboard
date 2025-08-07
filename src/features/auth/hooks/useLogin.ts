@@ -15,7 +15,7 @@ const schema = z.object({
     password: z.string(),
 });
 
-const useSignin = () => {
+const useLogin = () => {
     const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof schema>>({
             resolver: zodResolver(schema),
         });
@@ -47,4 +47,4 @@ const useSignin = () => {
     return { register, handleSubmit, data, setData, formState: { errors }, onSubmit };
 }
 
-export default useSignin;
+export default useLogin;

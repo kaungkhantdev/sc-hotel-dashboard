@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import useSignin from "../hooks/useSign";
+import useLogin from "../hooks/useLogin";
 
 export function LoginForm({
   className,
@@ -14,7 +14,7 @@ export function LoginForm({
     handleSubmit,
     formState: { errors },
     onSubmit,
-  } = useSignin();
+  } = useLogin();
 
   return (
     <form className={cn("flex flex-col gap-6", className)} {...props} onSubmit={handleSubmit(onSubmit)}>

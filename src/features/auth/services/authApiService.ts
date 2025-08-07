@@ -10,4 +10,8 @@ export const authApiService = {
       });
     return response.data;
   },
+  logout: async (): Promise<ApiResponse<string>> => {
+    const response = await apiClient.post(API_ENDPOINTS.AUTH.LOGOUT);
+    return response.data;
+  },
 };
