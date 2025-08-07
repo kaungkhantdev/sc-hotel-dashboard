@@ -1,18 +1,23 @@
 import * as React from "react"
 import {
+  BedDouble,
   // AudioWaveform,
   BookOpen,
+  BookText,
   Bot,
+  ChefHat,
   // Command,
   Frame,
+  HousePlus,
   // GalleryVerticalEnd,
   LayoutDashboard,
   Map,
+  MessageSquareText,
   PieChart,
   Settings2,
   Shield,
-  ShoppingBag,
   SquareTerminal,
+  TvMinimal,
 } from "lucide-react"
 
 import { NavMain } from "@/components/sidebar/nav-main"
@@ -111,9 +116,84 @@ const data = {
       ],
     },
     {
-      title: "E-Commerce",
+      title: "Hotel",
       url: "#",
-      icon: ShoppingBag,
+      icon: HousePlus,
+      items: [
+        {
+          title: "Overview",
+          url: "/overview",
+        },
+        {
+          title: "Setting",
+          url: "/account-setting",
+        },
+      ],
+    },
+    {
+      title: "Hotel Policy",
+      url: "#",
+      icon: BookText,
+      items: [
+        {
+          title: "Overview",
+          url: "/overview",
+        },
+        {
+          title: "Setting",
+          url: "/account-setting",
+        },
+      ],
+    },
+    {
+      title: "Hotel Room",
+      url: "#",
+      icon: BedDouble,
+      items: [
+        {
+          title: "Overview",
+          url: "/overview",
+        },
+        {
+          title: "Setting",
+          url: "/account-setting",
+        },
+      ],
+    },
+    {
+      title: "Amenity",
+      url: "#",
+      icon: TvMinimal,
+      items: [
+        {
+          title: "Overview",
+          url: "/overview",
+        },
+        {
+          title: "Setting",
+          url: "/account-setting",
+        },
+      ],
+    },
+    {
+      title: "Offer-Service",
+      url: "#",
+      icon: ChefHat,
+      items: [
+        {
+          title: "Overview",
+          url: "/overview",
+        },
+        {
+          title: "Setting",
+          url: "/account-setting",
+        },
+      ],
+    },
+    {
+      title: "Review",
+      url: "#",
+      icon: MessageSquareText,
       items: [
         {
           title: "Overview",
