@@ -8,6 +8,7 @@ import { AuthContext } from '@/contexts';
 import { authApiService } from '../services/authApiService';
 import { userApiService } from '@/features/user/services/userApiService';
 import type { User } from '@/features/user/type';
+import { toast } from 'sonner';
 
 
 const schema = z.object({
@@ -30,17 +31,24 @@ const useLogin = () => {
     const { setAuthenticatedUser } = useContext(AuthContext);
 
     const onSubmit = async (data: z.infer<typeof schema>) => {
-        console.log(data.email, data.password);
-        const result = await authApiService.login(data.email, data.password);
-        
-        console.log('submit result', result);
-         if (result && result.data) {
-            const userResponse = await userApiService.getUser();
-            console.log(userResponse.data);
-            if (userResponse.data) {
-                setAuthenticatedUser(userResponse.data as unknown as User);
+        try {
+            const result = await authApiService.login(data.email, data.password);
+ 
+            if (result && result.data) {
+                const userResponse = await userApiService.getUser();
+            
+                if (userResponse.data) {
+                    setAuthenticatedUser(userResponse.data as unknown as User);
+                }
+                navigate('/');
+            } else {
+                toast.error(result?.message + 'error ');
             }
-            navigate('/account/profile');
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        } catch (error: any) {
+            console.error('Login error:', error);
+            toast.error(error?.response?.data?.message + ' Please try again.' || 'Unexpected error occurred.');
         }
     };
 
